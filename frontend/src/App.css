@@ -1,0 +1,873 @@
+/* ============================================================
+   Fluentify — App.css
+   Dark emerald theme replacement
+   Replace your current src/App.css with this file.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   Theme tokens
+   These also map the old --blue variables to the new emerald theme,
+   so older components still match the current design.
+   ============================================================ */
+:root {
+  color-scheme: dark;
+
+  --bg: #09090b;
+  --bg-2: #0f1014;
+  --bg-3: #15171c;
+
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.065);
+  --surface-3: rgba(255, 255, 255, 0.095);
+  --glass: rgba(15, 15, 20, 0.72);
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --line-3: rgba(52, 211, 153, 0.28);
+
+  --text: #f4f4f5;
+  --text-soft: rgba(255, 255, 255, 0.72);
+  --text-muted: rgba(255, 255, 255, 0.48);
+  --text-faint: rgba(255, 255, 255, 0.32);
+
+  --accent: #10b981;
+  --accent-2: #34d399;
+  --accent-3: #6ee7b7;
+  --accent-dark: #059669;
+
+  --violet: #8b5cf6;
+  --violet-2: #a78bfa;
+  --red: #ef4444;
+  --amber: #f59e0b;
+
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  --shadow-sm: 0 8px 24px -18px rgba(0, 0, 0, 0.45);
+  --shadow: 0 22px 54px -28px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 28px rgba(16, 185, 129, 0.22);
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Backwards-compatible names from the older blue App.css */
+  --ink: var(--text);
+  --slate: var(--text-soft);
+  --mute: var(--text-muted);
+  --bg-tint: var(--bg);
+  --display: var(--font-display);
+  --sans: var(--font-body);
+  --r: var(--radius);
+  --r-lg: var(--radius-lg);
+  --r-xl: var(--radius-xl);
+
+  --blue-50: rgba(16, 185, 129, 0.08);
+  --blue-100: rgba(16, 185, 129, 0.14);
+  --blue-200: rgba(52, 211, 153, 0.22);
+  --blue-300: rgba(52, 211, 153, 0.34);
+  --blue-400: #6ee7b7;
+  --blue-500: #34d399;
+  --blue-600: #10b981;
+  --blue-700: #059669;
+  --blue-800: #047857;
+  --blue-900: #064e3b;
+  --sky: #34d399;
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.55;
+  background:
+    radial-gradient(60% 48% at 50% -10%, rgba(16, 185, 129, 0.13), transparent 70%),
+    radial-gradient(38% 38% at 82% 72%, rgba(139, 92, 246, 0.08), transparent 65%),
+    radial-gradient(40% 36% at 12% 70%, rgba(16, 185, 129, 0.06), transparent 65%),
+    linear-gradient(180deg, var(--bg) 0%, #070708 100%);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,0,0,.55), transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,0,0,.55), transparent 72%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.32);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(52, 211, 153, 0.38);
+  outline-offset: 3px;
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(52, 211, 153, 0.38) rgba(255, 255, 255, 0.05);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.32);
+  border: 2px solid rgba(9, 9, 11, 0.85);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.5);
+}
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.wrap,
+.ry-w {
+  width: min(1200px, 100%);
+  margin-inline: auto;
+}
+
+/* Fix possible white page strip around components */
+.ry-home,
+.ry-tool,
+.ry-gram {
+  background:
+    radial-gradient(60% 48% at 50% -10%, rgba(16, 185, 129, 0.11), transparent 70%),
+    radial-gradient(38% 38% at 84% 72%, rgba(139, 92, 246, 0.06), transparent 65%),
+    var(--bg) !important;
+}
+
+/* ============================================================
+   Shared typography
+   ============================================================ */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--text);
+}
+
+p {
+  color: var(--text-soft);
+}
+
+.kicker,
+.ry-k {
+  color: var(--accent-2) !important;
+}
+
+/* ============================================================
+   Button system
+   Works for old App.css class names and current ry-* pages.
+   ============================================================ */
+.btn,
+.btn-sm,
+.ry-btn,
+.ry-chip,
+.chat-action,
+.grammar-main-btn,
+.grammar-clear-btn,
+.grammar-copy-btn {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
+}
+
+.btn:hover,
+.btn-sm:hover,
+.ry-btn:hover,
+.ry-chip:hover,
+.chat-action:hover:not(:disabled),
+.grammar-main-btn:hover:not(:disabled),
+.grammar-clear-btn:hover,
+.grammar-copy-btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary,
+.btn-sm.primary,
+.btn-light,
+.nav-cta,
+.ry-btn-p,
+.ry-chip.pri,
+.chat-action-primary,
+.grammar-main-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark)) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 0 22px rgba(16, 185, 129, 0.22),
+    0 14px 26px -16px rgba(0, 0, 0, 0.75) !important;
+}
+
+.btn-primary:hover,
+.btn-sm.primary:hover,
+.nav-cta:hover,
+.ry-btn-p:hover,
+.ry-chip.pri:hover,
+.chat-action-primary:hover:not(:disabled),
+.grammar-main-btn:hover:not(:disabled) {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 0 34px rgba(16, 185, 129, 0.34),
+    0 18px 32px -18px rgba(0, 0, 0, 0.85) !important;
+}
+
+.btn-ghost,
+.btn-translucent,
+.btn-sm,
+.ry-btn-g,
+.chat-action-secondary,
+.chat-action-ghost,
+.grammar-clear-btn,
+.grammar-copy-btn {
+  background: var(--surface-2) !important;
+  color: var(--text-soft) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+}
+
+.btn-ghost:hover,
+.btn-translucent:hover,
+.btn-sm:hover,
+.ry-btn-g:hover,
+.chat-action-secondary:hover:not(:disabled),
+.chat-action-ghost:hover:not(:disabled),
+.grammar-clear-btn:hover,
+.grammar-copy-btn:hover {
+  background: var(--surface-3) !important;
+  color: var(--text) !important;
+  border-color: var(--line-2) !important;
+}
+
+/* Clear/destructive buttons */
+.ry-chip.clr,
+.clear-action,
+.chat-action-ghost,
+.grammar-clear-btn {
+  color: #f87171 !important;
+  border-color: rgba(239, 68, 68, 0.24) !important;
+}
+
+.ry-chip.clr:hover,
+.clear-action:hover,
+.chat-action-ghost:hover:not(:disabled),
+.grammar-clear-btn:hover {
+  background: rgba(239, 68, 68, 0.10) !important;
+  border-color: rgba(239, 68, 68, 0.36) !important;
+}
+
+/* ============================================================
+   Navbar compatibility
+   Supports both older .nav and current .ry-nav.
+   ============================================================ */
+.nav-outer,
+.ry-nav-outer {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav,
+.ry-nav {
+  background: rgba(15, 15, 20, 0.76) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 16px 42px -28px rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(22px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.5) !important;
+}
+
+.brand,
+.ry-brand {
+  color: var(--text) !important;
+}
+
+.brand-mark,
+.ry-brand-mark {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark)) !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.28) !important;
+}
+
+.brand-name b,
+.ry-brand-name b {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-links a,
+.ry-nav-links a {
+  color: var(--text-muted) !important;
+}
+
+.nav-links a:hover,
+.ry-nav-links a:hover {
+  color: var(--text) !important;
+  background: var(--surface-2) !important;
+}
+
+.nav-links a.active,
+.ry-nav-links a.active {
+  color: #ffffff !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18) inset !important;
+}
+
+/* ============================================================
+   Cards, panels, and old tool pages
+   ============================================================ */
+.card,
+.feature,
+.preview,
+.tool-card,
+.panel,
+.input-panel,
+.result-panel,
+.grammar-card,
+.grammar-panel,
+.stat,
+.ry-card,
+.ry-fc,
+.ry-demo,
+.ry-sc,
+.ry-cc {
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card:hover,
+.feature:hover,
+.panel:hover,
+.ry-fc:hover {
+  border-color: var(--line-2) !important;
+  background: var(--surface-2) !important;
+}
+
+/* Tool headers */
+.tool-section,
+.grammar-section {
+  padding: 64px 0 96px;
+}
+
+.tool-header,
+.grammar-header,
+.ry-hdr {
+  margin-bottom: 30px;
+}
+
+.tool-header-icon,
+.grammar-header-icon,
+.ry-hdr-icon,
+.ry-fi {
+  background: rgba(16, 185, 129, 0.10) !important;
+  color: var(--accent-2) !important;
+  border-color: rgba(16, 185, 129, 0.18) !important;
+}
+
+/* Text inputs and editors */
+textarea,
+.tool-textarea,
+.grammar-textarea,
+.ry-ta {
+  background: rgba(255, 255, 255, 0.025) !important;
+  color: var(--text) !important;
+  caret-color: var(--accent-2);
+}
+
+textarea::placeholder,
+.tool-textarea::placeholder,
+.grammar-textarea::placeholder,
+.ry-ta::placeholder {
+  color: var(--text-faint) !important;
+}
+
+textarea:focus,
+.tool-textarea:focus,
+.grammar-textarea:focus,
+.ry-ta:focus {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.09) !important;
+}
+
+/* Result areas */
+.output-box,
+.result-box,
+.grammar-result,
+.ry-out,
+.ry-det {
+  color: var(--text);
+}
+
+.ry-out-text,
+.corrected-text,
+.result-text {
+  color: var(--text) !important;
+}
+
+/* ============================================================
+   Dropdown/select cleanup
+   This improves the closed select. Browser native open menus
+   can still look different on Windows, so a custom dropdown is
+   best for full control.
+   ============================================================ */
+select,
+.ry-sel,
+.panel-tone-select,
+.fluity-tone-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.045)) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+select:hover,
+.ry-sel:hover,
+.panel-tone-select:hover,
+.fluity-tone-select:hover {
+  background: var(--surface-3) !important;
+  border-color: var(--line-2) !important;
+}
+
+select:focus,
+.ry-sel:focus,
+.panel-tone-select:focus,
+.fluity-tone-select:focus {
+  border-color: rgba(52, 211, 153, 0.44) !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.10) !important;
+}
+
+select option,
+.ry-sel option,
+.panel-tone-select option,
+.fluity-tone-select option {
+  background: #151519;
+  color: var(--text);
+}
+
+/* Custom dropdown classes, if you added the custom menu fix */
+.ry-dd {
+  position: relative;
+  display: inline-flex;
+}
+
+.ry-dd-btn {
+  min-width: 112px;
+  justify-content: space-between;
+}
+
+.ry-dd-btn[aria-expanded="true"] {
+  color: #fff !important;
+  background: rgba(16, 185, 129, 0.13) !important;
+  border-color: rgba(16, 185, 129, 0.34) !important;
+}
+
+.ry-dd-arr {
+  color: var(--text-faint);
+  transition: transform 0.15s ease;
+}
+
+.ry-dd-btn[aria-expanded="true"] .ry-dd-arr {
+  transform: rotate(180deg);
+}
+
+.ry-dd-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 80;
+  width: 150px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: #151519;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.ry-dd-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.ry-dd-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+
+.ry-dd-item.active {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--accent-2);
+}
+
+/* ============================================================
+   Home page polish for old class names
+   ============================================================ */
+.hero-section {
+  padding: 78px 0 60px;
+}
+
+.hero-title,
+.section-head h2,
+.cta-card h2,
+.why-section h2 {
+  color: var(--text) !important;
+  font-family: var(--font-display);
+}
+
+.hero-title em,
+.section-head h2 em,
+.cta-card h2 em,
+.why-section h2 em,
+.ry-hero h1 em,
+.ry-sh h2 em,
+.ry-why h2 em,
+.ry-cc h2 em {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--violet-2)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.hero-lead,
+.section-head p,
+.why-lead,
+.footer-brand p {
+  color: var(--text-soft) !important;
+}
+
+.preview-block,
+.ry-demo-pn {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: var(--line) !important;
+}
+
+.preview-block p,
+.ry-demo-pn p {
+  color: var(--text-soft) !important;
+}
+
+.preview-arrow {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark)) !important;
+}
+
+/* ============================================================
+   Grammar checker compatibility
+   ============================================================ */
+.grammar-page,
+.grammar-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.grammar-highlight {
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #fbbf24 !important;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.grammar-suggestion,
+.ry-sug,
+.ry-changes {
+  background: rgba(16, 185, 129, 0.07) !important;
+  border-color: rgba(16, 185, 129, 0.18) !important;
+}
+
+.ry-err,
+.error-box {
+  background: rgba(239, 68, 68, 0.09) !important;
+  color: #f87171 !important;
+  border-color: rgba(239, 68, 68, 0.24) !important;
+}
+
+/* ============================================================
+   Empty/loading states
+   ============================================================ */
+.ry-empty,
+.empty-state,
+.loading-state {
+  color: var(--text-faint) !important;
+}
+
+.ry-spin,
+.spinner {
+  border-color: var(--line) !important;
+  border-top-color: var(--accent) !important;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer,
+.ry-ft {
+  background: rgba(8, 8, 10, 0.96) !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+.footer-col h4,
+.ry-ftc h4 {
+  color: var(--text) !important;
+}
+
+.footer-col a,
+.ry-ftc a,
+.footer-bottom,
+.ry-ftbot {
+  color: var(--text-muted) !important;
+}
+
+.footer-col a:hover,
+.ry-ftc a:hover {
+  color: var(--accent-2) !important;
+}
+
+/* ============================================================
+   Motion
+   ============================================================ */
+.fade-up,
+.ry-f {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.75s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.d1, .ry-d1 { animation-delay: .05s; }
+.d2, .ry-d2 { animation-delay: .12s; }
+.d3, .ry-d3 { animation-delay: .2s; }
+.d4, .ry-d4 { animation-delay: .28s; }
+.d5, .ry-d5 { animation-delay: .36s; }
+.ry-d6 { animation-delay: .44s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 960px) {
+  .hero-grid,
+  .why-grid,
+  .tool-grid,
+  .grammar-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .features-grid,
+  .ry-fg {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .footer-grid,
+  .ry-ftg {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .nav-links,
+  .ry-nav-links {
+    display: none !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .wrap,
+  .ry-w {
+    padding-inline: 16px !important;
+  }
+
+  .features-grid,
+  .ry-fg,
+  .footer-grid,
+  .ry-ftg,
+  .stats,
+  .ry-sg {
+    grid-template-columns: 1fr !important;
+  }
+
+  .nav-outer,
+  .ry-nav-outer {
+    padding-inline: 12px !important;
+  }
+
+  .nav,
+  .ry-nav {
+    padding: 8px 8px 8px 14px !important;
+    gap: 8px !important;
+  }
+
+  .nav-cta,
+  .ry-nav-cta {
+    padding: 9px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .brand,
+  .ry-brand {
+    font-size: 0.94rem !important;
+  }
+
+  .hero-section,
+  .ry-hero {
+    padding-top: 54px !important;
+  }
+
+  .ry-hero h1 {
+    font-size: clamp(2.25rem, 14vw, 3.6rem) !important;
+  }
+
+  .ry-sr {
+    display: grid !important;
+    width: 100%;
+  }
+
+  .ry-si {
+    border-right: none !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+
+  .ry-si:last-child {
+    border-bottom: none !important;
+  }
+
+  .ry-demo-bd {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ry-demo-pn + .ry-demo-pn {
+    border-left: none !important;
+    border-top: 1px solid var(--line) !important;
+  }
+
+  .btn,
+  .btn-sm,
+  .ry-btn,
+  .chat-action,
+  .grammar-main-btn,
+  .grammar-clear-btn,
+  .grammar-copy-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ry-chip {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
